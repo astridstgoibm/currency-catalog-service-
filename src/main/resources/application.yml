@@ -1,0 +1,24 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1/reference-data
+
+spring:
+  application:
+    name: currency-catalog-service
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/currency_catalog_db}
+      database: ${MONGO_DB:currency_catalog_db}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+logging:
+  level:
+    com.scotiabank.bcs: DEBUG
+    org.springframework.data.mongodb: INFO
